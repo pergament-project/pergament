@@ -31,12 +31,12 @@ Citations: `src-tauri/src/app_update.rs:1-3`, `:22-79`, `:150-262`, `:299-325`; 
 
 - **owns:** the install-kind detection and the signature check.
 - **owned-by:** the commands `check_app_update`/`install_app_update` in [tauri commands](commands.md) (`lib.rs:1434`, `:1464`).
-- **joins:** [http client](../network/net.md) (restricted host list), the release workflow that produces the assets and `.sig` files (`.github/workflows/release.yml`), `scripts/release-notes.sh` (writes the marker).
+- **joins:** [http client](../network/net.md) (restricted host list), the release workflow that produces the assets and `.sig` files (`.github/workflows/release.yml`), `.github/workflows/release.yml` ("Prepare release notes" writes the marker, `:68-72`).
 - **looks-like-but-is-not:** AppImageUpdate with `.zsync`, an external tool the AppImage can be updated with; `scripts/package-bundles.sh` writes that file separately.
 
 ## If you change this
 
-- **Hits:** the release workflow's asset names and `.sig` upload, `scripts/release-notes.sh` marker, the repo owner or name (the URL is hardcoded), the signing key: `PUBLIC_KEY` must match the private key the workflow signs with; the UI's update dialog (`ui/src/components/app-update.tsx`).
+- **Hits:** the release workflow's asset names and `.sig` upload, the marker step in `release.yml`, the repo owner or name (the URL is hardcoded), the signing key: `PUBLIC_KEY` must match the private key the workflow signs with; the UI's update dialog (`ui/src/components/app-update.tsx`).
 - **Does not hit:** publication catalog updates (`src/updates.rs`), which update content, not the app.
 
 ## Surfaces
