@@ -29,12 +29,12 @@ Citations: `src/mediator.rs:1-30`, `:164-170`, `:280-380`.
 
 - **owns:** the cached category files.
 - **owned-by:** shell commands that list media (`src-tauri/src/lib.rs:267`, `:291`).
-- **joins:** [http client](net.md); [download](remote.md) (`remote::download_media` takes a `Media`); `playlist.rs` helpers for media file names.
+- **joins:** [http client](net.md); [download](remote.md) (`remote::download_media` takes a `Media`).
 - **looks-like-but-is-not:** the publication [catalog](catalog.md); and pub-media links (`remote::media_links`), which resolve a single recording by key from a publication link.
 
 ## If you change this
 
-- **Hits:** the Media screens in the UI, recording download and the media table of the [library](../publications/library.md), playlist features, `docs/FORMAT.md` "Media catalog (mediator)".
+- **Hits:** the Media screens in the UI, recording download (`src/remote.rs:14`), the media table of the [library](../publications/library.md), cache key validation (`src/cache.rs:103`), the `jwmedia:` image URLs (`src-tauri/src/api.rs:1085-1105`), `docs/FORMAT.md` "Media catalog (mediator)".
 - **Does not hit:** publication import, user data, sync.
 
 ## Surfaces

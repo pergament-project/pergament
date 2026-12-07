@@ -33,7 +33,7 @@ Merge first, write second, so this computer never publishes rows it has not yet 
 ## If you change this
 
 - **Hits:** [folder sync](../objects/sync/folder-sync.md), [snapshot](../objects/sync/snapshot.md), the UI sync status and dialogs, `docs/FORMAT.md` "Sync".
-- **Does not hit:** manual restore and merge, which do not touch `state.json` (but see [backup and restore](backup-restore.md)).
+- **Does not hit:** Markdown note export and publication code. Manual restore and merge do not run a merge round, but they do trigger a write of this computer's own file, which saves `state.json` (see [backup and restore](backup-restore.md)).
 
 ## Surfaces
 

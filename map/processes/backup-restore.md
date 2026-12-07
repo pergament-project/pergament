@@ -26,7 +26,7 @@ JW Library compatibility means a backup is a zip with a manifest and a copy of t
 2. Restore: unpack and check the database, normalize `user_version`, open it once to validate, then rename old → `.before-restore`, new → live, reopen; roll back on any failure; then install the backup's media and delete media only the old data used (`:1756-1835`).
 3. Merge: `unpack_incoming`, `write_safety_copy`, `merge_file` (attach as `inc`), then media (`:1841-1948`).
 4. Rolling backups: `autobackup::write_rolling` skips when the fingerprint is unchanged and prunes to `keep` ([autobackup](../objects/userdata/autobackup.md)).
-5. Shell: `restore_backup` writes a rolling backup of the current data first, restores, then sends `WriteNow` so the restore reaches the other computers when sync is on (`src-tauri/src/lib.rs:1262-1281`). `merge_backup` is at `:1289`; I did not trace what it does after the merge.
+5. Shell: `restore_backup` writes a rolling backup of the current data first, restores, then sends `WriteNow` so the restore reaches the other computers when sync is on (`src-tauri/src/lib.rs:1262-1281`). `merge_backup` (`:1289`) ends in `edited`, which marks the data changed and so schedules a write of the own file (`:817-822`, `:1297`).
 
 ## If you change this
 

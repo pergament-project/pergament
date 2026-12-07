@@ -39,7 +39,7 @@ Citations: `src/userdata.rs:25-52`, `:304-418`, `:1625-1662`, `:1688`, `:1756-19
 
 ## If you change this
 
-- **Hits:** the schema or `SCHEMA_VERSION`: backups made here must still open in JW Library and old backups must still restore; `FINGERPRINT_TABLES`: a missing table makes edits invisible to `write_own` and rolling backups, an extra one writes files needlessly; `RowKey` and row hashing in `src/sync_snapshot.rs`, which read the same tables; `docs/FORMAT.md` "User data", "Merging" and "Sync"; the shell's commands that call `UserData` (`src-tauri/src/api.rs`, `src-tauri/src/lib.rs`); the CLI is not among them (`src/main.rs` does not use it).
+- **Hits:** the schema or `SCHEMA_VERSION`: backups made here must still open in JW Library and old backups must still restore; `FINGERPRINT_TABLES`: a missing table makes edits invisible to `write_own` and rolling backups, an extra one writes files needlessly; `RowKey` and row hashing in `src/sync_snapshot.rs`, which read the same tables; `docs/FORMAT.md` "User data", "Merging" and "Sync"; the shell's commands that call `UserData` (`src-tauri/src/api.rs`, `src-tauri/src/lib.rs`); the CLI is not among them (`src/main.rs` does not use it). Every edit command ends in `edited` → `Auto::changed`, which schedules the own-file sync write, and only while a sync folder is set (`src-tauri/src/lib.rs:817-822`, `src-tauri/src/auto.rs:411-420`).
 - **Does not hit:** the publication library, search index, catalog and downloads: none read `userData.db`. Notes export reads notes only through `all_notes`.
 
 ## Surfaces

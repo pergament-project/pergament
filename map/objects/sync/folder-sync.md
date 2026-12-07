@@ -40,7 +40,7 @@ Citations: `src/folder_sync.rs:1-6`, `:52-73`, `:116-128`, `:184-249`, `:263-338
 ## If you change this
 
 - **Hits:** the shell's sync worker `sync_round`, `sync_write` and the close write (`src-tauri/src/lib.rs:1793-1900`, `:1635-1655`); `Auto::sync_folder` and `set_sync_folder` (`src-tauri/src/auto.rs:423-496`); the UI status and toasts (`ui/src/lib/sync.ts`, `ui/src/views/settings/data.tsx`); the file name format and `state.json` / `base/*.json` shapes, which other computers and older installs already hold; the "Sync" section of `docs/FORMAT.md`.
-- **Does not hit:** rolling backups (`src/autobackup.rs`), manual restore and merge in the Settings UI, Markdown note export. Those do not read `SyncState`.
+- **Does not hit:** rolling backup writing (`src/autobackup.rs`) and Markdown note export. Note that a manual restore or merge does reach this module indirectly: both finish through `edited` → `Auto::changed`, which schedules a write of this computer's own file (`src-tauri/src/lib.rs:817-822`, `:1280`, `:1297`; `src-tauri/src/auto.rs:411-420`), and `write_own` reads and saves `SyncState`.
 
 ## Surfaces
 
