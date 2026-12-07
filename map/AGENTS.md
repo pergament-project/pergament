@@ -1,6 +1,6 @@
 # Pergament map: entry file
 
-A map of the Pergament repo for agents who will change it. The source tree stays the source of truth; cards cite it and never replace it. Status: catalog and stub cards only, nothing verified yet.
+A map of the Pergament repo for agents who will change it. The source tree stays the source of truth; cards cite it and never replace it. Status: all 19 object cards and 6 of 7 process cards verified against commit `e2efbc3` on 2026-12-07; the `release` process card is a pointer stub; `effects/` is not written yet.
 
 ## Where things live
 
@@ -9,7 +9,7 @@ A map of the Pergament repo for agents who will change it. The source tree stays
 | [CONTEXT.md](CONTEXT.md) | How to walk the map, universes, name collisions, outside consumers |
 | [_meta/schema.md](_meta/schema.md) | The closed set of node types and statuses |
 | [objects/](objects/CONTEXT.md) | Nouns, in seven clusters, one card per owning module |
-| `processes/` | Verbs: movements that actually run |
+| [processes/](processes/CONTEXT.md) | Verbs: movements that actually run |
 | `_templates/`, `_tools/` | Card templates; `index.py` and `links.py` |
 
 ## Route by question

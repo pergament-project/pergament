@@ -28,7 +28,8 @@ Found by searching this machine and the repo, not from the owner. None of these 
 | apt clients of released `.deb`s | `https://pergament-project.github.io/pergament/apt/` in `packaging/apt/pergament.sources` and the signing key | `scripts/package-apt.sh`, `release.yml` `apt-repo` job |
 | `pergament-project/pergament-docs` (separate repo) | copies content from `README.md`, `CONTRIBUTING.md`, `docs/TRANSLATING.md`, `docs/FORMAT.md` and `docs/screenshots/` by hand | those files' paths and headings |
 | `scripts/install.sh` piped from `raw.githubusercontent.com/.../main/` | that script's path on `main` | `scripts/install.sh` |
-| In-app updater and AppImage updater | GitHub release asset names, `.zsync` file, update signature | `src-tauri/src/app_update.rs`, `scripts/package-bundles.sh` |
+| In-app updater | `RELEASES_URL` (repo owner and name), asset names `pergament-<v>-linux-<arch>.zip` and `Pergament-<v>-<arch>.AppImage` with `.sig` files, the signing key, the `<!-- changes -->` marker | [app updater](objects/shell/app-update.md), `scripts/package-bundles.sh`, `scripts/release-notes.sh` |
+| AppImageUpdate (external tool) | the `.zsync` file next to the AppImage and its embedded update information | `scripts/package-bundles.sh` |
 | `gst-plugin-tauri` git dependency | tag `gst-plugin-tauri-v0.0.1`, output hash in `flake.nix` | `src-tauri/Cargo.toml`, `flake.nix` |
 | Future Scoop bucket | Windows portable zip name and SHA-256 | [MAINTAINERS.md](../MAINTAINERS.md) |
 | `edurbs/pergament` remote | a fork configured as git remote `edurbs` | none in tree |

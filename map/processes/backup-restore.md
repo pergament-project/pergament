@@ -1,0 +1,45 @@
+---
+type: process
+status: verified
+verified_on: 2026-12-07
+verified_at: e2efbc3
+consumes: [../objects/userdata/userdata.md, ../objects/userdata/autobackup.md]
+produces: [../objects/userdata/userdata.md]
+description: Writing, restoring and merging .jwlibrary backups, with the safety copies each step keeps.
+---
+
+# back up, restore, merge
+
+User data leaves as a `.jwlibrary` file, and comes back by replacing the database or merging into it.
+
+## Input → Movement → Output
+
+A path goes to `export_backup_*`, `restore_backup` or `merge_backup`. Restore swaps the whole database; merge keeps rows from both sides and settles shared rows by recency. Both keep the previous database as `userData.db.before-restore`, which does not survive the next merge or restore.
+
+## Why this shape
+
+JW Library compatibility means a backup is a zip with a manifest and a copy of the database; the app must be able to open one from another device. Safety first: the old database is renamed, not deleted, and every failure path puts it back (`src/userdata.rs:1756-1835`).
+
+## Steps
+
+1. Export: `VACUUM INTO` a temp copy, hash it, zip with a manifest and, optionally, playlist media (`:1688-`).
+2. Restore: unpack and check the database, normalize `user_version`, open it once to validate, then rename old → `.before-restore`, new → live, reopen; roll back on any failure; then install the backup's media and delete media only the old data used (`:1756-1835`).
+3. Merge: `unpack_incoming`, `write_safety_copy`, `merge_file` (attach as `inc`), then media (`:1841-1948`).
+4. Rolling backups: `autobackup::write_rolling` skips when the fingerprint is unchanged and prunes to `keep` ([autobackup](../objects/userdata/autobackup.md)).
+5. Shell: `restore_backup` writes a rolling backup of the current data first, restores, then sends `WriteNow` so the restore reaches the other computers when sync is on (`src-tauri/src/lib.rs:1262-1281`). `merge_backup` is at `:1289`; I did not trace what it does after the merge.
+
+## If you change this
+
+- **Hits:** [user data](../objects/userdata/userdata.md), [sync round](sync-round.md) (a restore is followed by a write of this computer's file; whether it changes `generation()` was not traced: `VACUUM INTO` keeps `application_id`, `src/userdata.rs:396`), [automatic backups](../objects/userdata/autobackup.md), the UI's merge toast (`ui/src/lib/merge.ts`).
+- **Does not hit:** publications.
+
+## Surfaces
+
+| Surface | Role |
+|---|---|
+| UI Settings > Data, CLI | start it |
+| JW Library | produces and consumes the files |
+
+## See
+
+- Objects: [user data](../objects/userdata/userdata.md), [automatic backups](../objects/userdata/autobackup.md)

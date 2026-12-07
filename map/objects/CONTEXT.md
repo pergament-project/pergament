@@ -12,4 +12,6 @@ One card per owning module, grouped by how an editor asks.
 | [shell](shell/_index.md) | Tauri commands and app updater |
 | [ui](ui/_index.md) | React UI logic and locales |
 
-Not yet carded: `languages`, `links`, `navigate`, `manifest`, `crypto`, `updates`, `playlist`, `yeartext`, `cache`, `reading_plans`, `note_markdown`, `src-tauri/src/{api,auto}.rs` and the UI components. They join their cluster when it is filled.
+Covered inside another card, with no card of their own: `manifest` ([jwpub](publications/jwpub.md)), `crypto` and `links` ([reader](publications/reader.md), [render](publications/render.md)), `navigate` ([render](publications/render.md)), `updates` ([download publication](../processes/download-publication.md)), `note_markdown` ([notes export](userdata/notes-export.md)), `api.rs` and `auto.rs` ([tauri commands](shell/commands.md)).
+
+Not carded anywhere: `languages`, `playlist`, `yeartext`, `cache`, `reading_plans`, and the UI `components/` and `views/` one by one.
