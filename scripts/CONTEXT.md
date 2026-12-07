@@ -11,7 +11,7 @@ usage in its header comment; this file only fixes the order.
    - `package.sh`: zip with binaries, icons and `bundle-install.sh` (shipped as `install.sh`)
    - `package-bundles.sh`: deb, rpm, AppImage and `.zsync`
    - `package-flatpak.sh`: flatpak from `packaging/flatpak/`
-   - `release-notes.sh`: install text placed before the generated notes
+   - the release notes: the workflow itself puts `docs/release-notes-latest.md` and the `<!-- changes -->` marker in front of the notes GitHub generates (`release.yml`, "Prepare release notes")
 4. `collect-debs.sh` then `package-apt.sh` build the signed apt repository from the last releases.
 
 ## Inputs and outputs
@@ -22,11 +22,12 @@ usage in its header comment; this file only fixes the order.
 ## Check
 
 - `versions.sh X.Y.Z` fails unless all four manifests carry the version.
-- `test-deb-apt-files.sh DEB` and `test-apt-repo.sh` need Docker and cover the deb and the apt repository.
+- `test-deb-apt-files.sh DEB` runs in the `linux-packages` job; `test-apt-repo.sh` is run by hand and needs Docker. Both cover the deb and the apt repository.
 - Everything else is checked by the jobs in `release.yml`.
 
 ## Not part of the chain
 
 - `install.sh`: user-facing source install, see [README.md](../README.md).
+- `release-notes.sh`: prints install text and the marker, but no workflow or script calls it any more.
 - `i18n.ts`: translation coverage, see [docs/TRANSLATING.md](../docs/TRANSLATING.md).
 - `screenshots/`: see [CONTRIBUTING.md](../CONTRIBUTING.md#screenshots).

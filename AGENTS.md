@@ -10,7 +10,7 @@ React UI. Layout is fixed by Cargo, Vite and the flake; do not move folders.
 |---|---|
 | `src/` | Core library and CLI (`pergament` crate): jwpub, catalog, search, sync, notes |
 | `src-tauri/` | Tauri shell (`pergament-app`): commands in `api.rs`, updater in `app_update.rs`, config in `tauri.conf.json` |
-| `ui/src/` | React UI: `components/`, `lib/` (logic, tests beside it), `locales/` |
+| `ui/src/` | React UI: `views/`, `components/`, `lib/` (logic, tests beside it), `locales/` |
 | `tests/` | Rust integration tests |
 | `docs/` | Reference docs, see [docs/CONTEXT.md](docs/CONTEXT.md) |
 | `scripts/` | Release and packaging chain, see [scripts/CONTEXT.md](scripts/CONTEXT.md) |
