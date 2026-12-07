@@ -1,6 +1,6 @@
 # Pergament map: entry file
 
-A map of the Pergament repo for agents who will change it. The source tree stays the source of truth; cards cite it and never replace it. Status: all 19 object cards and 6 of 7 process cards verified against commit `e2efbc3` on 2026-12-07; the `release` process card is a pointer stub; [effects/](effects/CONTEXT.md) is written and its Hits claims were re-checked.
+A map of the Pergament repo for agents who will change it. The source tree stays the source of truth; cards cite it and never replace it. Each card states its own `status`, `verified_on` and `verified_at`; the `release` process card is a pointer stub.
 
 ## Where things live
 

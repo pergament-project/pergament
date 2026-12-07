@@ -15,7 +15,7 @@ Timestamped `Pergament-YYYY-MM-DD-HHMMSS.jwlibrary` files in the `backups` folde
 
 ## Why this shape
 
-A write is skipped when the content fingerprint matches the last one, so an idle app does not fill the folder (`write_rolling`, `:46-58`). Pruning only touches files whose name passes `is_rolling_name`, so anything else the user puts in the folder is safe (`prune`, `:66-96`). A failed prune is logged but does not make the caller export again (`:59-63`).
+A write is skipped when the content fingerprint matches the last one, so an idle app does not fill the folder (`write_rolling`, `:46-58`). Pruning only touches files whose name passes `is_rolling_name`, so anything else the user puts in the folder is safe (`prune`, `:69-92`). A failed prune is logged but does not make the caller export again (`:59-63`).
 
 ## Shape
 
@@ -35,7 +35,7 @@ Citations: `src/autobackup.rs:9-96`, `src-tauri/src/auto.rs:343-345`, `:557-575`
 
 ## If you change this
 
-- **Hits:** `is_rolling_name`: `is_device_file` calls it, so changing the name format can make rolling backups look like peers or the reverse; `Auto::in_library`, which forbids a sync folder inside the backups folder (`src-tauri/src/auto.rs:498-505`); the "backups" folder users may already hold.
+- **Hits:** `is_rolling_name`: `is_device_file` calls it, so changing the name format can make rolling backups look like peers or the reverse; `Auto::in_library`, which forbids a sync folder inside the backups folder (`src-tauri/src/auto.rs:498-505`); the "backups" folder users may already hold: `prune` only touches names that pass `is_rolling_name`, so files in an old format stop being pruned and are never deleted by the app; `docs/FORMAT.md` states the name format too ("Sync", near `Pergament-YYYY-MM-DD-HHMMSS.jwlibrary`).
 - **Does not hit:** sync state and bases; `userData.db.before-restore`, which is a different safety copy.
 
 ## Surfaces

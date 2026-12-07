@@ -15,7 +15,7 @@ Fetches a publication or a recording: look up the file with the pub-media API, d
 
 ## Why this shape
 
-The file is verified by everything available and the result must be what was asked for. `download` sets expected size, MD5 (from pub-media) and SHA-1 (from the catalog item); a disagreement between catalog size and pub-media size is an error (`:231-262`). The download URL from the API passes `check_url` first (`:243`). The import validator then compares the imported symbol, language and issue with the catalog item, and refuses a mismatch (`import_download`, `:274-296`, via `Library::import_checked`).
+The file is verified by everything available. Whether the result is what was asked for is checked only when the caller passes a `CatalogItem`; without one, the size, MD5 and identity checks that come from the catalog are skipped (`src/remote.rs:239-258`, `:273-296`). `download` sets expected size, MD5 (from pub-media) and SHA-1 (from the catalog item); a disagreement between catalog size and pub-media size is an error (`:231-262`). The download URL from the API passes `check_url` first (`:243`). The import validator then compares the imported symbol, language and issue with the catalog item, and refuses a mismatch (`import_download`, `:274-296`, via `Library::import_checked`).
 
 ## Shape
 

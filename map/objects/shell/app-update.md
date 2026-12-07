@@ -36,7 +36,7 @@ Citations: `src-tauri/src/app_update.rs:1-3`, `:22-79`, `:150-262`, `:299-325`; 
 
 ## If you change this
 
-- **Hits:** the release workflow's asset names and `.sig` upload, the marker step in `release.yml`, the repo owner or name (the URL is hardcoded), the signing key: `PUBLIC_KEY` must match the private key the workflow signs with; the UI's update dialog (`ui/src/components/app-update.tsx`).
+- **Hits:** the release workflow (`.github/workflows/release.yml`) asset names and `.sig` upload, the marker step in `release.yml`, the repo owner or name (the URL is hardcoded), the signing key: `PUBLIC_KEY` must match the private key the workflow signs with; the UI's update dialog (`ui/src/components/app-update.tsx`).
 - **Does not hit:** publication catalog updates (`src/updates.rs`), which update content, not the app.
 
 ## Surfaces

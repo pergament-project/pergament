@@ -11,11 +11,11 @@ description: The React UI's logic layer: typed command wrappers, shared types, s
 
 # ui state and logic
 
-`ui/src/lib` is the logic the views and components share; `ui/src/views` holds the screens (reader, library, settings, playlist, search, …), `ui/src/components` the pieces, `ui/src/app.tsx` (1,389 lines) the shell that routes between them. Tests sit beside the code as `*.test.ts(x)`.
+`ui/src/lib` is the logic the views and components share; `ui/src/views` holds the screens (reader, library, settings, playlist, search, …), `ui/src/components` the pieces, `ui/src/app.tsx` the shell that routes between them. Tests sit beside the code as `*.test.ts(x)`.
 
 ## Why this shape
 
-The webview talks to the Rust shell only through `ui/src/lib/api.ts`: typed wrappers over `invoke("<command>")`, 96 of them, one per command in [tauri commands](../shell/commands.md) (`ui/src/lib/api.ts:1-2`). Rust data crosses as serde JSON, so `ui/src/lib/types.ts` and `api.ts` repeat the field names and cases of Rust structs by hand: `SyncSettings { folder, deviceId, host }` mirrors the sync settings of `auto.rs`, while `TocNode` uses snake case because that Rust struct is not renamed (`api.ts:11-16`, `types.ts:6-12`, `src/reader.rs:64-66` unrenamed, `src-tauri/src/auto.rs:57-59` camelCase). No generated bindings exist, so the two sides only agree by convention and tests.
+The webview talks to the Rust shell only through `ui/src/lib/api.ts`: typed wrappers over `invoke("<command>")`, one per command in [tauri commands](../shell/commands.md) (`ui/src/lib/api.ts:1-2`). Rust data crosses as serde JSON, so `ui/src/lib/types.ts` and `api.ts` repeat the field names and cases of Rust structs by hand: `SyncSettings { folder, deviceId, host }` mirrors the sync settings of `auto.rs`, while `TocNode` uses snake case because that Rust struct is not renamed (`api.ts:11-16`, `types.ts:6-12`, `src/reader.rs:64-66` unrenamed, `src-tauri/src/auto.rs:57-59` camelCase). No generated bindings exist, so the two sides only agree by convention and tests.
 
 ## Shape
 

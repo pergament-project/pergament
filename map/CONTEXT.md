@@ -21,7 +21,7 @@ Every card starts `live` and `stub`. Universe is only changed after reading the 
 
 ## Outside consumers
 
-Found by searching this machine and the repo, not from the owner. None of these appear as links inside the tree. They will move onto the cards they hit during slice 3.
+Found by searching one machine and this repo, not by asking the owner; the repo has no file that names them, and some (the `pergament-docs` repo) cannot be checked from the tree. A few are also noted on the card they hit (the updater, the locales).
 
 | Consumer | What it depends on | Hits |
 |---|---|---|

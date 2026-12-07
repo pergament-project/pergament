@@ -24,7 +24,7 @@ An import must never leave half a publication visible. Staging is inside `public
 
 1. SHA-1 of the file, then `JwPub::open_with_limits`: manifest, `contents` hash check (`src/library.rs:183-185`, `src/jwpub.rs:54-87`).
 2. `extract_to` a `.import-*` staging dir; require the database file; `verify_db_hash`; `inspect_db` (`src/library.rs:188-203`).
-3. Optional validator (`import_checked`), used by downloads to confirm symbol, language, issue (`:178-181`, `:213`, `src/remote.rs:273-296`).
+3. Optional validator (`import_checked`), used by downloads to confirm symbol, language, issue (`:178-181`, `:216`, `src/remote.rs:273-296`).
 4. In one transaction: reuse or choose `dir_name`, delete and insert the row; swap directories; commit (`:218-290`).
 5. `search::invalidate_publication` (`:294`).
 6. Shell: `import_files` runs it and reports per file (`src-tauri/src/lib.rs:447`).

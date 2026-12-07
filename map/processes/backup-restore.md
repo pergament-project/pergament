@@ -30,7 +30,7 @@ JW Library compatibility means a backup is a zip with a manifest and a copy of t
 
 ## If you change this
 
-- **Hits:** [user data](../objects/userdata/userdata.md), [sync round](sync-round.md) (a restore is followed by a write of this computer's file; whether it changes `generation()` was not traced: `VACUUM INTO` keeps `application_id`, `src/userdata.rs:396`), [automatic backups](../objects/userdata/autobackup.md), the UI's merge toast (`ui/src/lib/merge.ts`).
+- **Hits:** [user data](../objects/userdata/userdata.md), [sync round](sync-round.md) (a restore is followed by a write of this computer's file; a restore swaps the whole database file in (`src/userdata.rs:1812-1830`) and `generation()` is that file's `application_id` (`:395-418`), which `VACUUM INTO` keeps and nothing resets. So restoring a backup this database made keeps the generation; a backup from another computer, or one with no id (JW Library), changes it, and the next round's `reconcile_database` then calls `forget()`, dropping the bases so the following merges only add (`src/folder_sync.rs:370-385`). Read from code, not run), [automatic backups](../objects/userdata/autobackup.md), the UI's merge toast (`ui/src/lib/merge.ts`).
 - **Does not hit:** publications.
 
 ## Surfaces

@@ -18,7 +18,7 @@ The caller gives a request (symbol, language, issue) and usually the matching `C
 
 ## Why this shape
 
-Download URLs from API responses are untrusted, and a correct hash of the wrong file is still wrong. So the host list guards the URL, the hashes guard the bytes, and the import validator guards the identity (`src/net.rs:116-135`, `src/remote.rs:231-296`).
+Download URLs from API responses are untrusted, and a correct hash of the wrong file is still wrong. So the host list guards the URL, the hashes guard the bytes, and the import validator guards the identity, but only when a `CatalogItem` was passed; without one that check is skipped (`src/net.rs:116-135`, `src/remote.rs:231-296`).
 
 ## Steps
 
