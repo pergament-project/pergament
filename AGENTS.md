@@ -24,6 +24,7 @@ React UI. Layout is fixed by Cargo, Vite and the flake; do not move folders.
 | Build, run, check, commit rules | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Format of `.jwpub`, backups, sync | [docs/FORMAT.md](docs/FORMAT.md) |
 | Add or fix a translation | [docs/TRANSLATING.md](docs/TRANSLATING.md) |
+| What is X, what else moves if I change it | [map/AGENTS.md](map/AGENTS.md) |
 | Cut or debug a release | [scripts/CONTEXT.md](scripts/CONTEXT.md) |
 | Windows or Scoop packaging | [MAINTAINERS.md](MAINTAINERS.md) |
 | User-facing behavior | [README.md](README.md) |
