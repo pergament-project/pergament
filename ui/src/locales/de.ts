@@ -568,3 +568,4 @@ export const de: Record<string, string> = {
   "Jude": "Judas",
   "Revelation": "Offenbarung",
 };
+
