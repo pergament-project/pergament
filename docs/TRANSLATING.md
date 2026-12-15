@@ -30,7 +30,7 @@ export const fr: Record<string, string> = {
 
 ## Add a language
 
-You need [bun](https://bun.sh) (`nix develop` in the repository has it).
+You need [bun](https://bun.sh) (`devenv shell` in the repository has it).
 
 1. Make your branch and start the language, with its code, its own name and a
    [language tag](https://www.w3.org/International/articles/language-tags/):

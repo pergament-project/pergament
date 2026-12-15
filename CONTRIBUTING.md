@@ -11,7 +11,7 @@ Scoop bucket requirements, and the Windows portable smoke test.
 ## Running from source
 
 ```sh
-nix develop          # or: direnv allow
+devenv shell          # or: direnv allow
 bun install
 bun run tauri dev
 ```
@@ -73,7 +73,7 @@ checks it. See [docs/TRANSLATING.md](docs/TRANSLATING.md).
 
 Versions follow [semantic versioning](https://semver.org). A release is made
 through a pull request as well. On a clean, up-to-date `main` inside
-`nix develop`, run `scripts/release.sh X.Y.Z`. It runs the checks, sets the
+`devenv shell`, run `scripts/release.sh X.Y.Z`. It runs the checks, sets the
 version in `Cargo.toml`, `src-tauri/Cargo.toml`, `package.json` and
 `tauri.conf.json` and adds the release to the AppStream metainfo, on a branch
 `release/vX.Y.Z`, and opens a pull request. Once that is merged, run

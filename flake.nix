@@ -201,59 +201,6 @@
           inherit pergament;
         };
 
-        devShells.default = pkgs.mkShell {
-          nativeBuildInputs = with pkgs; [
-            # Rust toolchain (stable, from nixpkgs)
-            cargo
-            rustc
-            clippy
-            rustfmt
-            rust-analyzer
-            cargo-nextest
-            cargo-deny
-
-            # Frontend (React + Vite) and Tauri CLI via bun
-            nodejs_22
-            bun
-
-            pkg-config
-            wrapGAppsHook3
-
-            # Inspecting .jwpub files (zip -> manifest.json + contents zip -> SQLite)
-            sqlite-interactive
-            unzip
-            zip
-            jq
-            file
-            xxd
-            hexyl
-          ];
-
-          buildInputs =
-            [ pkgs.sqlite gstPluginAsset ]
-            ++ tauriLibs
-            # WebKitGTK plays media through GStreamer. The recordings are H.264/AAC
-            # MP4, which needs the libav decoders.
-            ++ (with pkgs.gst_all_1; [
-              gstreamer
-              gst-plugins-base
-              gst-plugins-good
-              gst-plugins-bad
-              gst-libav
-            ]);
-
-          RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
-          RUST_BACKTRACE = "1";
-
-          shellHook = ''
-            # GTK file dialogs need the schemas; TLS in WebKit needs glib-networking.
-            export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}:$XDG_DATA_DIRS"
-            export GIO_MODULE_DIR="${pkgs.glib-networking}/lib/gio/modules/"
-            echo "Pergament dev shell: $(rustc --version), node $(node --version)"
-            [ -n "$PERGAMENT_TEST_JWPUB" ] || echo "hint: export PERGAMENT_TEST_JWPUB=/path/to/nwtsty_X.jwpub for fixture tests"
-          '';
-        };
-
         formatter = pkgs.nixfmt;
       }
     );

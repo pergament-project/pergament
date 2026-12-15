@@ -1,6 +1,6 @@
 # scripts: the release and packaging chain
 
-Run from the repository root inside `nix develop`. Each script states its own
+Run from the repository root inside `devenv shell`. Each script states its own
 usage in its header comment; this file only fixes the order.
 
 ## Sequence

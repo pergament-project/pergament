@@ -12,7 +12,7 @@
 # a portable zip for Windows x86_64, and a disk image for Apple Silicon Macs.
 # The release notes are the ones GitHub
 # generates from the merged pull requests (.github/release.yml), with the install
-# instructions in front. Run inside `nix develop`; the first step needs `gh`.
+# instructions in front. Run inside `devenv shell`; the first step needs `gh`.
 set -euo pipefail
 die() { echo "release: $*" >&2; exit 1; }
 

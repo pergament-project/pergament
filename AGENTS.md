@@ -33,5 +33,5 @@ React UI. Layout is fixed by Cargo, Vite and the flake; do not move folders.
 ## Rules
 
 - Changes reach `main` by pull request, with conventional commit titles.
-- The checks are listed in [CONTRIBUTING.md](CONTRIBUTING.md#checks); run them inside `nix develop`.
+- The checks are listed in [CONTRIBUTING.md](CONTRIBUTING.md#checks); run them inside `devenv shell`.
 - Screenshots and test fixtures must not contain real publication text.
