@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type UIEvent } from "react";
 import { Check, ChevronDown, Download, Languages } from "lucide-react";
 import { api, type Language } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,47 @@ export function loadLanguages(): Promise<Language[]> {
     throw e;
   });
   return cache;
+}
+
+/** Forget what was read; for tests. */
+export function resetLanguagesCache() {
+  cache = null;
+}
+
+/** Number of languages rendered at a time in long language pickers; more load while scrolling. */
+export const LANGUAGE_PAGE_SIZE = 50;
+
+/**
+ * Progressive rendering limit for a long language list. Resets whenever `open` or `query` changes,
+ * and grows by `LANGUAGE_PAGE_SIZE` as the user scrolls near the bottom of the list.
+ */
+export function usePagedLimit(total: number, open: boolean, query: string) {
+  const [state, setState] = useState({ open, query, limit: LANGUAGE_PAGE_SIZE });
+  let limit = state.limit;
+  if (state.open !== open || state.query !== query) {
+    limit = LANGUAGE_PAGE_SIZE;
+    setState({ open, query, limit: LANGUAGE_PAGE_SIZE });
+  }
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }, [query]);
+
+  const onScroll = useCallback(
+    (e: UIEvent<HTMLDivElement>) => {
+      const el = e.currentTarget;
+      if (el.scrollTop + el.clientHeight < el.scrollHeight - 200) return;
+      setState((s) => {
+        const current = s.open === open && s.query === query ? s.limit : LANGUAGE_PAGE_SIZE;
+        if (current >= total) return s;
+        return { open, query, limit: Math.min(total, current + LANGUAGE_PAGE_SIZE) };
+      });
+    },
+    [open, query, total],
+  );
+
+  return { limit, listRef, onScroll };
 }
 
 /** The Bibles of each language, so a language with several lists them to pick from. */
@@ -79,13 +120,16 @@ export function LanguageMenu({
   }, [open]);
 
   const byCode = useMemo(() => new Map(languages?.map((l) => [l.code, l]) ?? []), [languages]);
+  const librarySet = useMemo(() => new Set(libraryCodes), [libraryCodes]);
   const current = byCode.get(value);
   const q = query.trim().toLowerCase();
   const matches = (l: Language) =>
     !q || l.code.toLowerCase() === q || l.name.toLowerCase().includes(q) || l.vernacular.toLowerCase().includes(q);
 
   const inLibrary = libraryCodes.map((c) => byCode.get(c) ?? { code: c, name: c, vernacular: c, rtl: false, signLanguage: false });
-  const all = (languages ?? []).filter((l) => !libraryCodes.includes(l.code));
+  const matchedInLibrary = inLibrary.filter(matches);
+  const matchedAll = open ? (languages ?? []).filter((l) => !librarySet.has(l.code) && matches(l)) : [];
+  const { limit, listRef, onScroll } = usePagedLimit(matchedAll.length, open, q);
 
   const row = (l: Language) => {
     const choices = translations?.choicesFor(l.code) ?? [];
@@ -168,14 +212,14 @@ export function LanguageMenu({
         {/* Filtered here rather than by cmdk, so a language is found by its code, English name or own name. */}
         <Command shouldFilter={false} label={t("Language")}>
           <CommandInput autoFocus placeholder={t("Search languages")} value={query} onValueChange={setQuery} />
-          <CommandList>
-            {inLibrary.filter(matches).length > 0 && (
-              <CommandGroup heading={t("In your library")}>{inLibrary.filter(matches).map(row)}</CommandGroup>
+          <CommandList ref={listRef} onScroll={onScroll}>
+            {matchedInLibrary.length > 0 && (
+              <CommandGroup heading={t("In your library")}>{matchedInLibrary.map(row)}</CommandGroup>
             )}
             <CommandGroup heading={t("All languages")}>
               {error && <p className="px-4 py-2 text-sm text-muted">{t("Language list unavailable: {error}", { error })}</p>}
               {!languages && !error && <p className="px-4 py-2 text-sm text-muted">{t("Loading…")}</p>}
-              {all.filter(matches).map(row)}
+              {matchedAll.slice(0, limit).map(row)}
             </CommandGroup>
           </CommandList>
         </Command>
@@ -221,9 +265,12 @@ export function SectionLanguagePicker({
   const matches = (l: Language) =>
     !q || l.code.toLowerCase() === q || l.name.toLowerCase().includes(q) || l.vernacular.toLowerCase().includes(q);
 
-  const libraryCodes = [...new Set(publications.map((p) => p.langCode).filter((c): c is string => !!c))];
+  const libraryCodes = useMemo(() => [...new Set(publications.map((p) => p.langCode).filter((c): c is string => !!c))], [publications]);
+  const librarySet = useMemo(() => new Set(libraryCodes), [libraryCodes]);
   const inLibrary = libraryCodes.map((c) => byCode.get(c) ?? { code: c, name: c, vernacular: c, rtl: false, signLanguage: false });
-  const all = (languages ?? []).filter((l) => !libraryCodes.includes(l.code));
+  const matchedInLibrary = inLibrary.filter(matches);
+  const matchedAll = open ? (languages ?? []).filter((l) => !librarySet.has(l.code) && matches(l)) : [];
+  const { limit, listRef, onScroll } = usePagedLimit(matchedAll.length, open, q);
 
   const row = (l: Language) => (
     <CommandItem
@@ -263,7 +310,7 @@ export function SectionLanguagePicker({
       <PopoverContent align="end" className={listBox}>
         <Command shouldFilter={false} label={t("Toolbox language: {name}", { name })}>
           <CommandInput autoFocus placeholder={t("Search languages")} value={query} onValueChange={setQuery} />
-          <CommandList>
+          <CommandList ref={listRef} onScroll={onScroll}>
             <CommandItem
               value="(app)"
               onSelect={() => {
@@ -276,13 +323,13 @@ export function SectionLanguagePicker({
               <span className="min-w-0 flex-1 truncate font-medium">{t("Same as app language")}</span>
               {value == null && <Check size={16} />}
             </CommandItem>
-            {inLibrary.filter(matches).length > 0 && (
-              <CommandGroup heading={t("In your library")}>{inLibrary.filter(matches).map(row)}</CommandGroup>
+            {matchedInLibrary.length > 0 && (
+              <CommandGroup heading={t("In your library")}>{matchedInLibrary.map(row)}</CommandGroup>
             )}
             <CommandGroup heading={t("All languages")}>
               {error && <p className="px-4 py-2 text-sm text-muted">{t("Language list unavailable: {error}", { error })}</p>}
               {!languages && !error && <p className="px-4 py-2 text-sm text-muted">{t("Loading…")}</p>}
-              {all.filter(matches).map(row)}
+              {matchedAll.slice(0, limit).map(row)}
             </CommandGroup>
           </CommandList>
         </Command>

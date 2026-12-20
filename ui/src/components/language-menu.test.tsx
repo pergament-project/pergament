@@ -1,17 +1,27 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import type { Language } from "@/lib/api";
 import type { BibleChoice } from "@/lib/bible";
+
+const defaultLanguages: Language[] = [
+  { code: "X", name: "German", vernacular: "Deutsch", rtl: false, signLanguage: false },
+];
+let mockLanguages: Language[] = defaultLanguages;
 
 vi.mock("@/lib/api", async (orig) => ({
   ...(await orig<typeof import("@/lib/api")>()),
   api: {
-    languages: async () => [{ code: "X", name: "German", vernacular: "Deutsch", rtl: false, signLanguage: false }],
+    languages: async () => mockLanguages,
   },
 }));
 
-import { LanguageMenu, type Translations } from "./language-menu";
+import { LANGUAGE_PAGE_SIZE, LanguageMenu, resetLanguagesCache, type Translations } from "./language-menu";
 
+beforeEach(() => {
+  mockLanguages = defaultLanguages;
+  resetLanguagesCache();
+});
 afterEach(cleanup);
 
 const choice = (symbol: string, dir: string | null): BibleChoice => ({ lang: "X", symbol, title: symbol, dir, entry: null });
@@ -47,5 +57,72 @@ describe("language menu translations", () => {
     expect(screen.queryByPlaceholderText("Search languages")).not.toBeNull();
     rerender(menu({}));
     expect(screen.queryByPlaceholderText("Search languages")).toBeNull();
+  });
+});
+
+describe("language menu pagination", () => {
+  const manyLanguages: Language[] = [
+    ...defaultLanguages,
+    ...Array.from({ length: 120 }, (_, i) => {
+      const n = String(i + 1).padStart(3, "0");
+      return { code: `L${n}`, name: `Language ${n}`, vernacular: `Lang ${n}`, rtl: false, signLanguage: false };
+    }),
+  ];
+
+  const renderMany = () => {
+    mockLanguages = manyLanguages;
+    resetLanguagesCache();
+    render(<LanguageMenu value="X" onChange={() => undefined} libraryCodes={["X"]} />);
+  };
+
+  it("renders library languages and only the first page of all languages", async () => {
+    renderMany();
+    fireEvent.click(screen.getByLabelText("Language"));
+    expect(await screen.findByText("Deutsch")).not.toBeNull();
+    expect(screen.getByText("Lang 001")).not.toBeNull();
+    expect(screen.getByText(`Lang ${String(LANGUAGE_PAGE_SIZE).padStart(3, "0")}`)).not.toBeNull();
+    expect(screen.queryByText(`Lang ${String(LANGUAGE_PAGE_SIZE + 1).padStart(3, "0")}`)).toBeNull();
+    expect(screen.queryByText("Lang 120")).toBeNull();
+  });
+
+  it("finds languages beyond the first page when searching", async () => {
+    renderMany();
+    fireEvent.click(screen.getByLabelText("Language"));
+    fireEvent.change(await screen.findByPlaceholderText("Search languages"), { target: { value: "120" } });
+    expect(await screen.findByText("Lang 120")).not.toBeNull();
+  });
+
+  it("loads the next page when scrolling near the bottom", async () => {
+    renderMany();
+    fireEvent.click(screen.getByLabelText("Language"));
+    await screen.findByText("Lang 001");
+    const list = screen.getByRole("listbox");
+    Object.defineProperty(list, "scrollHeight", { value: 2000, configurable: true });
+    Object.defineProperty(list, "clientHeight", { value: 400, configurable: true });
+    Object.defineProperty(list, "scrollTop", { value: 1500, configurable: true });
+    fireEvent.scroll(list);
+    expect(await screen.findByText(`Lang ${String(LANGUAGE_PAGE_SIZE + 1).padStart(3, "0")}`)).not.toBeNull();
+    expect(screen.getByText(`Lang ${String(LANGUAGE_PAGE_SIZE * 2).padStart(3, "0")}`)).not.toBeNull();
+    expect(screen.queryByText(`Lang ${String(LANGUAGE_PAGE_SIZE * 2 + 1).padStart(3, "0")}`)).toBeNull();
+  });
+
+  it("resets back to the first page after closing and reopening", async () => {
+    renderMany();
+    const trigger = screen.getByRole("button", { name: "Language" });
+    fireEvent.click(trigger);
+    await screen.findByText("Lang 001");
+    const list = screen.getByRole("listbox");
+    Object.defineProperty(list, "scrollHeight", { value: 2000, configurable: true });
+    Object.defineProperty(list, "clientHeight", { value: 400, configurable: true });
+    Object.defineProperty(list, "scrollTop", { value: 1500, configurable: true });
+    fireEvent.scroll(list);
+    expect(await screen.findByText(`Lang ${String(LANGUAGE_PAGE_SIZE + 1).padStart(3, "0")}`)).not.toBeNull();
+
+    fireEvent.click(trigger);
+    expect(screen.queryByPlaceholderText("Search languages")).toBeNull();
+
+    fireEvent.click(trigger);
+    await screen.findByText("Lang 001");
+    expect(screen.queryByText(`Lang ${String(LANGUAGE_PAGE_SIZE + 1).padStart(3, "0")}`)).toBeNull();
   });
 });

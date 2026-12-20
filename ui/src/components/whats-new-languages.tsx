@@ -6,7 +6,7 @@ import { Command, CommandInput, CommandItem, CommandList } from "@/components/ui
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { t } from "@/lib/i18n";
-import { loadLanguages } from "@/components/language-menu";
+import { loadLanguages, usePagedLimit } from "@/components/language-menu";
 
 /** Picks the languages of the What's New section: several at once, never none. */
 export function WhatsNewLanguages({ value, onChange }: { value: string[]; onChange: (codes: string[]) => void }) {
@@ -36,6 +36,8 @@ export function WhatsNewLanguages({ value, onChange }: { value: string[]; onChan
   const q = query.trim().toLowerCase();
   const matches = (l: Language) =>
     !q || l.code.toLowerCase() === q || l.name.toLowerCase().includes(q) || l.vernacular.toLowerCase().includes(q);
+  const matched = open ? (languages ?? []).filter(matches) : [];
+  const { limit, listRef, onScroll } = usePagedLimit(matched.length, open, q);
 
   // The last selected language cannot be turned off, so the list never empties.
   const only = value.length === 1 ? value[0] : null;
@@ -83,10 +85,10 @@ export function WhatsNewLanguages({ value, onChange }: { value: string[]; onChan
       >
         <Command shouldFilter={false} label={t("What's New languages")}>
           <CommandInput autoFocus placeholder={t("Search languages")} value={query} onValueChange={setQuery} />
-          <CommandList>
+          <CommandList ref={listRef} onScroll={onScroll}>
             {error && <p className="px-4 py-2 text-sm text-muted">{t("Language list unavailable: {error}", { error })}</p>}
             {!languages && !error && <p className="px-4 py-2 text-sm text-muted">{t("Loading…")}</p>}
-            {(languages ?? []).filter(matches).map(row)}
+            {matched.slice(0, limit).map(row)}
           </CommandList>
         </Command>
         <div className="border-t border-line p-2">

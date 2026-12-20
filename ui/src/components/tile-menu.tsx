@@ -12,7 +12,7 @@ import {
   type PlaylistSummary,
   type PubCard,
 } from "@/lib/api";
-import { loadLanguages } from "@/components/language-menu";
+import { loadLanguages, usePagedLimit } from "@/components/language-menu";
 import { NameDialog } from "@/components/playlists";
 import { Button } from "@/components/ui/button";
 import {
@@ -109,6 +109,7 @@ function LanguagePicker({ target, onClose }: { target: PubTarget; onClose: () =>
       .filter((r) => !q || r.name.toLowerCase().includes(q) || r.code.toLowerCase() === q)
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [rows, query, label]);
+  const { limit, listRef, onScroll } = usePagedLimit(shown.length, true, query);
 
   const pick = async ({ code, entry }: LanguageEntry) => {
     onClose();
@@ -123,10 +124,10 @@ function LanguagePicker({ target, onClose }: { target: PubTarget; onClose: () =>
         {/* Filtered here rather than by cmdk, so a language is found by its name or its code. */}
         <Command shouldFilter={false} label={t("More Languages")}>
           <CommandInput autoFocus value={query} onValueChange={setQuery} placeholder={t("Search languages")} />
-          <CommandList className="pb-2">
+          <CommandList ref={listRef} onScroll={onScroll} className="pb-2">
             {rows === undefined && <div className="px-4 py-2 text-sm text-muted">{t("Loading…")}</div>}
             {rows === null && <div className="px-4 py-2 text-sm text-muted">{t("Load the catalog to see more languages.")}</div>}
-            {shown.map((r) => (
+            {shown.slice(0, limit).map((r) => (
               <CommandItem key={r.code} value={r.code} onSelect={() => void pick(r)} className="justify-between">
                 {r.name}
                 {r.entry.local && <Check size={15} />}
