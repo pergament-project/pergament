@@ -114,6 +114,23 @@ describe("whats new languages", () => {
   });
 });
 
+import { loadUiScale, saveUiScale } from "./settings";
+
+describe("interface scale", () => {
+  it("is 100 % by default and round-trips a value", () => {
+    localStorage.clear();
+    expect(loadUiScale()).toBe(1);
+    saveUiScale(1.5);
+    expect(loadUiScale()).toBe(1.5);
+  });
+  it("falls back to 100 % outside the allowed range", () => {
+    saveUiScale(5);
+    expect(loadUiScale()).toBe(1);
+    localStorage.setItem("uiScale", "abc");
+    expect(loadUiScale()).toBe(1);
+  });
+});
+
 import { addDays, ago, fromDateNumber, isoDate, longDate, rangeLabel, weekLabel, weekStart } from "./dates";
 
 describe("dates", () => {

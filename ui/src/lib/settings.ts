@@ -19,7 +19,7 @@ function write(key: string, value: string) {
 }
 
 /** Storage keys of the theme and the interface language, which other windows follow. */
-export const LOOK_KEYS = ["theme", "uiLang"];
+export const LOOK_KEYS = ["theme", "uiLang", "uiScale"];
 
 export function loadTheme(): Theme {
   const t = read("theme");
@@ -41,6 +41,16 @@ export function loadFontScale(): number {
 
 export function saveFontScale(scale: number) {
   write("fontScale", String(scale));
+}
+
+/** Zoom of the whole interface, for screens whose pixels are small (4K). */
+export function loadUiScale(): number {
+  const n = Number(read("uiScale"));
+  return n >= 0.8 && n <= 2 ? n : 1;
+}
+
+export function saveUiScale(scale: number) {
+  write("uiScale", String(scale));
 }
 
 /** The font of the app: the system one, or a typeface designed for legibility. */

@@ -15,7 +15,8 @@ import {
   type NoteWindowMessage,
 } from "@/lib/note-window";
 import { useLinkBible } from "@/lib/note-links";
-import { LOOK_KEYS, loadBibles, loadLang, loadTheme, loadUiLang, prefersDark, saveNoteWindowSize } from "@/lib/settings";
+import { LOOK_KEYS, loadBibles, loadLang, loadTheme, loadUiLang, loadUiScale, prefersDark, saveNoteWindowSize } from "@/lib/settings";
+import { applyUiScale } from "@/lib/zoom";
 import { resolveUiLang, setUiLang, t } from "@/lib/i18n";
 import { useSystemDark } from "@/lib/theme";
 
@@ -39,6 +40,10 @@ export function NoteWindowView() {
     document.documentElement.classList.toggle("dark", dark);
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
   }, [dark]);
+  const uiScale = loadUiScale();
+  useEffect(() => {
+    applyUiScale(uiScale);
+  }, [uiScale]);
 
   // One handle, so the effects below subscribe once instead of on every render.
   const win = useMemo(() => getCurrentWebviewWindow(), []);

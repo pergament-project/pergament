@@ -273,6 +273,8 @@ export const it: Record<string, string> = {
   "Appearance": "Aspetto",
   "Light": "Chiaro",
   "Dark": "Scuro",
+  "Interface size": "Dimensione dell'interfaccia",
+  "Scales the whole window, for example on a 4K screen.": "Ingrandisce l'intera finestra, ad esempio su uno schermo 4K.",
   "Text size": "Dimensione del testo",
   "In the beginning God created the heavens and the earth.": "In principio Dio creò i cieli e la terra.",
   "About": "Informazioni",

@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useApp } from "@/app";
 import { ChevronDown } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,7 +40,10 @@ const noteOpens: { value: NoteOpen; label: string }[] = [
 ];
 
 export function InterfaceTab() {
-  const { uiLang, setUiLang, theme, setTheme, layout, setLayout, noteOpen, setNoteOpen } = useApp();
+  const { uiLang, setUiLang, theme, setTheme, layout, setLayout, uiScale, setUiScale, noteOpen, setNoteOpen } = useApp();
+  // Zooming while the thumb is dragged would move the slider away from the pointer, so the zoom applies on release.
+  const [draftScale, setDraftScale] = useState<number | null>(null);
+  const shownScale = draftScale ?? uiScale;
   return (
     <div className="space-y-10">
       <section>
@@ -72,6 +77,28 @@ export function InterfaceTab() {
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
+      </section>
+      <section>
+        <h2 className="mb-3 text-sm font-semibold">{t("Interface size")}</h2>
+        <div className="flex items-center gap-4">
+          <Slider
+            label={t("Interface size")}
+            min={0.8}
+            max={2}
+            step={0.1}
+            value={[shownScale]}
+            onValueChange={([v]) => setDraftScale(v)}
+            onValueCommit={([v]) => {
+              setUiScale(v);
+              setDraftScale(null);
+            }}
+            className="w-72"
+          />
+          <span className="w-12 text-sm text-muted">{Math.round(shownScale * 100)} %</span>
+        </div>
+        <p className="mt-2 max-w-xl text-sm text-muted">
+          {t("Scales the whole window, for example on a 4K screen.")}
+        </p>
       </section>
       <section>
         <h2 className="mb-3 text-sm font-semibold">{t("Content width")}</h2>

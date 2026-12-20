@@ -291,6 +291,8 @@ export const de: Record<string, string> = {
   "Appearance": "Darstellung",
   "Light": "Hell",
   "Dark": "Dunkel",
+  "Interface size": "Oberflächengröße",
+  "Scales the whole window, for example on a 4K screen.": "Skaliert das ganze Fenster, zum Beispiel auf einem 4K-Bildschirm.",
   "Text size": "Textgröße",
   "In the beginning God created the heavens and the earth.": "Am Anfang erschuf Gott Himmel und Erde.",
   "About": "Info",
