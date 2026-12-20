@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 import type { ReactNode } from "react";
 import { ask, message as messageDialog, open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
 import { listen } from "@tauri-apps/api/event";
+import { applyUiScale } from "@/lib/zoom";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import {
   ArrowLeft,
@@ -40,6 +41,7 @@ import { DISPLAY_CLOSED, DISPLAY_READY, remember, sendToDisplay, type DisplayMes
 import { currentView, initialNav, navReducer, type Section, type View } from "@/lib/nav";
 import {
   loadFontScale,
+  loadUiScale,
   loadLayout,
   loadReadingFont,
   loadMergeBackups,
@@ -55,6 +57,7 @@ import {
   loadTheme,
   prefersDark,
   saveFontScale,
+  saveUiScale,
   saveLayout,
   saveReadingFont,
   saveMergeBackups,
@@ -121,6 +124,8 @@ interface AppContextValue {
   dark: boolean;
   fontScale: number;
   setFontScale: (n: number) => void;
+  uiScale: number;
+  setUiScale: (n: number) => void;
   layout: Layout;
   setLayout: (l: Layout) => void;
   readingFont: ReadingFont;
@@ -240,6 +245,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [libraryReady, setLibraryReady] = useState(false);
   const [theme, setThemeState] = useState<Theme>(loadTheme);
   const [fontScale, setFontScaleState] = useState(loadFontScale);
+  const [uiScale, setUiScaleState] = useState(loadUiScale);
   const [layout, setLayoutState] = useState<Layout>(loadLayout);
   const [readingFont, setReadingFontState] = useState<ReadingFont>(loadReadingFont);
   const [mergeBackups, setMergeBackupsState] = useState(loadMergeBackups);
@@ -277,6 +283,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.style.setProperty("--font-scale", String(fontScale));
   }, [fontScale]);
+  useEffect(() => {
+    applyUiScale(uiScale);
+  }, [uiScale]);
   useEffect(() => {
     document.documentElement.dataset.font = readingFont;
   }, [readingFont]);
@@ -958,6 +967,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         saveFontScale(n);
         setFontScaleState(n);
       },
+      uiScale,
+      setUiScale: (n) => {
+        saveUiScale(n);
+        setUiScaleState(n);
+      },
       layout,
       setLayout: (l) => {
         saveLayout(l);
@@ -1053,6 +1067,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       theme,
       dark,
       fontScale,
+      uiScale,
       layout,
       readingFont,
       mergeBackups,

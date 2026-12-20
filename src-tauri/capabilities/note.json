@@ -3,5 +3,5 @@
   "identifier": "note",
   "description": "Note window: core events, asking before unsaved text is dropped and closing without the close request",
   "windows": ["note"],
-  "permissions": ["core:default", "core:window:allow-destroy", "dialog:allow-ask"]
+  "permissions": ["core:default", "core:webview:allow-set-webview-zoom", "core:window:allow-destroy", "dialog:allow-ask"]
 }

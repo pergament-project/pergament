@@ -291,6 +291,8 @@ export const ptBR: Record<string, string> = {
   "Appearance": "Aparência",
   "Light": "Claro",
   "Dark": "Escuro",
+  "Interface size": "Tamanho da interface",
+  "Scales the whole window, for example on a 4K screen.": "Dimensiona a janela inteira, por exemplo em uma tela 4K.",
   "Text size": "Tamanho do texto",
   "In the beginning God created the heavens and the earth.": "No princípio, Deus criou os céus e a terra.",
   "About": "Sobre",
