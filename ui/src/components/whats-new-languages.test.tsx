@@ -31,6 +31,15 @@ describe("whats new languages picker", () => {
     expect(screen.queryByPlaceholderText("Search languages")).not.toBeNull();
   });
 
+  it("pins the selected languages above the rest", async () => {
+    render(picker(["E"]));
+    fireEvent.click(screen.getByLabelText("What's New languages"));
+    const options = await screen.findAllByRole("option");
+    expect(options[0].textContent).toContain("English");
+    expect(options[1].textContent).toContain("Deutsch");
+    expect(screen.getByText("Selected")).toBeTruthy();
+  });
+
   it("keeps the last language selected", async () => {
     const onChange = vi.fn();
     render(picker(["X"], onChange));

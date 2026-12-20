@@ -27,6 +27,7 @@ export const ptBR: Record<string, string> = {
   "Search languages": "Buscar idiomas",
   "In your library": "Na sua biblioteca",
   "All languages": "Todos os idiomas",
+  "Selected": "Selecionados",
   "What's New languages": "Idiomas de Novidades",
   "{count} languages": "{count} idiomas",
   "Not downloaded": "Não baixado",

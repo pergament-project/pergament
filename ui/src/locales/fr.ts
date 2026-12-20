@@ -26,6 +26,7 @@ export const fr: Record<string, string> = {
   "Search languages": "Rechercher une langue",
   "In your library": "Dans votre bibliothèque",
   "All languages": "Toutes les langues",
+  "Selected": "Sélectionnées",
   "What's New languages": "Langues des nouveautés",
   "{count} languages": "{count} langues",
   "Not downloaded": "Non téléchargé",
