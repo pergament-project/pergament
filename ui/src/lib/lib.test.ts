@@ -208,13 +208,22 @@ describe("marks", () => {
     expect(words(BLOCK_PARAGRAPH, 9).slice(3, 6)).toEqual(["erwarten", ",", "dass"]);
   });
 
-  it("counts hyphenated words and references as one token keeps soft hyphens inside a word and ignores paragraph numbers", () => {
+  it("counts hyphenated words and references as one token, keeps soft hyphens inside a word and ignores paragraph numbers", () => {
     const root = new DOMParser().parseFromString(
       `<div id="root"><p id="p5"><span class="parNum"><strong><sup>4</sup></strong></span> Die <em>Neue-Welt-Übersetzung</em> nennt Hiob 22:1-3 und Bibel\u00adübersetzungen.</p></div>`,
       "text/html",
     ).getElementById("root")!;
     const words = tokens(blockElements(root, BLOCK_PARAGRAPH, 5)).map((t) => t.node.data.slice(t.start, t.end));
     expect(words).toEqual(["Die", "Neue-Welt-Übersetzung", "nennt", "Hiob", "22:1-3", "und", "Bibel\u00adübersetzungen", "."]);
+  });
+
+  it("does not count zero-width spaces", () => {
+    const root = new DOMParser().parseFromString(
+      `<div id="root"><p id="p6">Die Covid-19-\u200bPandemie und Februar/\u200bMärz.</p></div>`,
+      "text/html",
+    ).getElementById("root")!;
+    const words = tokens(blockElements(root, BLOCK_PARAGRAPH, 6)).map((t) => t.node.data.slice(t.start, t.end));
+    expect(words).toEqual(["Die", "Covid-19", "-", "Pandemie", "und", "Februar", "/", "März", "."]);
   });
 
   it("wraps highlighted tokens across verse parts", () => {

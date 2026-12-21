@@ -22,11 +22,12 @@ const SKIP = ".note-dot, .vl, .cl, a.fn, a.xr, .pageNum, .parNum";
 /**
  * A word, a number or a single punctuation character. `-` and `:` between word
  * characters stay inside the token (`Neue-Welt-Übersetzung`, `22:1-3`), and so does a
- * soft hyphen inside a word (`Heraus\u00adforderungen` is one token), which is how
- * the stored highlights are numbered.
+ * soft hyphen inside a word (`Heraus\u00adforderungen` is one token). Soft hyphens and
+ * zero-width spaces are not counted themselves. This is how the stored highlights are
+ * numbered, except in a few texts where JW Library counts a soft-hyphenated word as two.
  */
-const WORD = String.raw`[\p{L}\p{N}\p{M}]+(?:\u00ad+[\p{L}\p{N}\p{M}]+)*`;
-const TOKEN = new RegExp(String.raw`${WORD}(?:[-\u2010\u2011:]${WORD})*|[^\s\p{L}\p{N}\p{M}\u00ad]`, "gu");
+const WORD = String.raw`[\p{L}\p{N}\p{M}]+(?:[\u00ad\u200b]+[\p{L}\p{N}\p{M}]+)*`;
+const TOKEN = new RegExp(String.raw`${WORD}(?:[-\u2010\u2011:]${WORD})*|[^\s\p{L}\p{N}\p{M}\u00ad\u200b]`, "gu");
 
 interface Token {
   node: Text;
