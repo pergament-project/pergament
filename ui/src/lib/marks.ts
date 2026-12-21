@@ -21,10 +21,12 @@ const SKIP = ".note-dot, .vl, .cl, a.fn, a.xr, .pageNum, .parNum";
 
 /**
  * A word, a number or a single punctuation character. `-` and `:` between word
- * characters stay inside the token (`Neue-Welt-Übersetzung`, `22:1-3`) and soft
- * hyphens are not counted, which is how the stored highlights are numbered.
+ * characters stay inside the token (`Neue-Welt-Übersetzung`, `22:1-3`), and so does a
+ * soft hyphen inside a word (`Heraus\u00adforderungen` is one token), which is how
+ * the stored highlights are numbered.
  */
-const TOKEN = /[\p{L}\p{N}\p{M}]+(?:[-\u2010\u2011:][\p{L}\p{N}\p{M}]+)*|[^\s\p{L}\p{N}\p{M}\u00ad]/gu;
+const WORD = String.raw`[\p{L}\p{N}\p{M}]+(?:\u00ad+[\p{L}\p{N}\p{M}]+)*`;
+const TOKEN = new RegExp(String.raw`${WORD}(?:[-\u2010\u2011:]${WORD})*|[^\s\p{L}\p{N}\p{M}\u00ad]`, "gu");
 
 interface Token {
   node: Text;

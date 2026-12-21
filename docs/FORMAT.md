@@ -379,7 +379,9 @@ Checked against one backup made by JW Library on iOS (schema version 16,
   week; e.g. "1. Die richtige Ansicht …" highlighted from token 2 starts at
   "Die". A `-` or `:` between two word characters stays inside the token
   (`Neue-Welt-Übersetzung`, `22:1-3` are one token each), and a soft hyphen
-  (U+00AD) is not counted. These came from a backup written by JW Library:
+  (U+00AD) inside a word does not split it (`Heraus\u00adforderungen` is one
+  token); checked against a Watchtower study paragraph whose highlight
+  started one token late otherwise. These came from a backup written by JW Library:
   with them all 38 paragraph highlights of the installed publications start
   and end on sentence boundaries, without them 7 do not. Whether runs of
   punctuation such as `.“` are one token or two is not settled (both readings
