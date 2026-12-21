@@ -379,7 +379,15 @@ Checked against one backup made by JW Library on iOS (schema version 16,
   week; e.g. "1. Die richtige Ansicht …" highlighted from token 2 starts at
   "Die". A `-` or `:` between two word characters stays inside the token
   (`Neue-Welt-Übersetzung`, `22:1-3` are one token each), and a soft hyphen
-  (U+00AD) is not counted. These came from a backup written by JW Library:
+  (U+00AD) inside a word does not split it (`Heraus\u00adforderungen` is one
+  token), and a zero-width space (U+200B) is not counted. Against all
+  backups of one account (2,654 highlights on installed text) this puts 170
+  highlights on a sentence boundary that the split reading missed and loses 9.
+  One publication is the exception: there JW Library counts a soft-hyphenated
+  word as two tokens, so highlights after such a word are off by one. The
+  cause is unknown and the rule is not made per publication. Highlights with
+  the isolate characters U+2067/U+2069 or a fraction slash U+2044 do not
+  tell the readings apart. The first rules came from a backup written by JW Library:
   with them all 38 paragraph highlights of the installed publications start
   and end on sentence boundaries, without them 7 do not. Whether runs of
   punctuation such as `.“` are one token or two is not settled (both readings
